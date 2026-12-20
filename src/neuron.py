@@ -3,8 +3,9 @@ class Neuron:
         self.weight = weight
         self.bias = bias
 
-    def forward(self, input):
-        return self.weight * input + self.bias
+    def forward(self, input, activation):
+        output = self.weight * input + self.bias
+        return activation(output)
 
 
 neuron1 = Neuron(weight=2, bias=1)
