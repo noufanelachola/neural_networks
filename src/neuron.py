@@ -1,14 +1,31 @@
+import math
+
 class Neuron:
-    def __init__(self, weight, bias):
+    def __init__(self, weight, bias, activation):
         self.weight = weight
         self.bias = bias
+        self.activation = activation
 
-    def forward(self, input, activation):
+    def forward(self, input):
         output = self.weight * input + self.bias
-        return activation(output)
+        return self.activation(output)
+
+def step(z):
+    return 1 if z >= 0 else 0
 
 
-neuron1 = Neuron(weight=2, bias=1)
-output = neuron1.forward(3)
+def sigmoid(z):
+    # outputs in between 0 and 1
+    return 1 / (1 + math.exp(-z))
 
-print("Neuron output:", output)
+def relu(z):
+    return max(0, z)
+
+
+neuron1 = Neuron(2, 1, step)
+neuron2 = Neuron(2, 1, sigmoid)
+neuron3 = Neuron(2, 1, relu)
+
+print("Step output:", neuron1.forward(3))
+print("Sigmoid output:", neuron2.forward(3))
+print("ReLU output:", neuron3.forward(3))
